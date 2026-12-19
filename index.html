@@ -3,365 +3,675 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Приватний ПК Майстер | Київ</title>
-    <!-- Підключення сучасного шрифту -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Підключення іконок -->
+    <title id="page-title">Комп'ютерний майстер з виїздом по Києву | ПК Майстер</title>
+    <meta name="description" id="meta-desc" content="Приватний комп'ютерний майстер у Києві: встановлення Windows, чистка ПК і ноутбуків, апгрейд, збірка, налаштування Wi‑Fi та мереж. Ціна до початку робіт, акт і гарантія.">
+    <link rel="canonical" href="https://relkin016.github.io/pcmaster/">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <meta name="theme-color" content="#0f172a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://relkin016.github.io/pcmaster/">
+    <meta property="og:title" content="Комп'ютерний майстер з виїздом по Києву">
+    <meta property="og:description" content="Windows, чистка, апгрейд, збірка ПК, Wi‑Fi та мережі. Чесна ціна до початку робіт, акт і гарантія.">
+    <meta property="og:locale" content="uk_UA">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ComputerRepair",
+      "name": "ПК Майстер — приватний комп'ютерний майстер",
+      "url": "https://relkin016.github.io/pcmaster/",
+      "telephone": "+380661761856",
+      "email": "pcedge@ukr.net",
+      "areaServed": { "@type": "City", "name": "Київ" },
+      "priceRange": "200–2000 UAH",
+      "currenciesAccepted": "UAH",
+      "sameAs": ["https://t.me/chebure4enno"]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* Базові змінні для темної теми */
         :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg: #0b1120;
+            --bg-2: #0f172a;
+            --card: #162033;
+            --card-2: #1e293b;
+            --line: #2a3a52;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
             --accent: #38bdf8;
-            --accent-hover: #0284c7;
+            --accent-2: #0ea5e9;
+            --ok: #4ade80;
+            --warn: #fbbf24;
+            --radius: 14px;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
+        a { color: inherit; }
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; }
+        .section-head { text-align: center; margin-bottom: 44px; }
+        .section-head h2 { font-size: 34px; line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
+        .section-head p { color: var(--muted); max-width: 640px; margin: 0 auto; }
+        .eyebrow { display: inline-block; color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
 
-        /* Навігація */
+        /* Header */
         header {
-            background-color: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #334155;
+            position: fixed; inset: 0 0 auto 0; z-index: 100;
+            background: rgba(11, 17, 32, .88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
         }
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; white-space: nowrap; }
+        .logo i { color: var(--accent); }
+        .nav-links { display: flex; gap: 22px; }
+        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; transition: color .2s; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .lang-switcher { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+        .lang-btn { background: none; border: 0; color: var(--muted); font: 600 13px/1 inherit; font-family: inherit; padding: 7px 9px; border-radius: 6px; cursor: pointer; }
+        .lang-btn.active { background: var(--accent); color: #04121f; }
 
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        /* Hero */
+        .hero { padding: 150px 0 70px; position: relative; overflow: hidden; }
+        .hero::before {
+            content: ""; position: absolute; inset: -200px -200px auto auto; width: 620px; height: 620px;
+            background: radial-gradient(circle, rgba(56,189,248,.18), transparent 65%); pointer-events: none;
         }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--text-main);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo i {
-            color: var(--accent);
-        }
-
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Головний екран */
-        .hero {
-            max-width: 1100px;
-            margin: 150px auto 100px;
-            padding: 0 20px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: var(--accent);
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 30px;
-        }
-
+        .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; position: relative; }
+        .hero h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+        .hero h1 span { color: var(--accent); }
+        .hero .lead { font-size: 18px; color: var(--muted); margin-bottom: 28px; max-width: 560px; }
+        .cta { display: flex; gap: 12px; flex-wrap: wrap; }
         .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #0f172a;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 18px;
-            transition: background 0.3s, transform 0.2s;
+            display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 16px;
+            padding: 14px 22px; border-radius: 10px; transition: transform .15s, background .2s, border-color .2s;
         }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--accent); color: #04121f; }
+        .btn-primary:hover { background: var(--accent-2); }
+        .btn-ghost { border: 1px solid var(--line); background: var(--card); }
+        .btn-ghost:hover { border-color: var(--accent); }
+        .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+        .hero-card h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .06em; }
+        .trust { list-style: none; display: grid; gap: 14px; }
+        .trust li { display: flex; gap: 12px; align-items: flex-start; }
+        .trust i { color: var(--ok); margin-top: 4px; width: 18px; text-align: center; }
+        .trust b { display: block; }
+        .trust small { color: var(--muted); font-size: 14px; }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        /* Блок послуг */
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 50px;
-        }
-
-        .services {
-            max-width: 1100px;
-            margin: 0 auto 100px;
-            padding: 0 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
+        /* Services */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
         .card {
-            background-color: var(--bg-card);
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            transition: transform 0.3s, box-shadow 0.3s;
+            background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+            transition: border-color .2s, transform .2s;
         }
+        .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .card i { font-size: 24px; color: var(--accent); margin-bottom: 14px; }
+        .card h3 { font-size: 18px; margin-bottom: 6px; }
+        .card p { color: var(--muted); font-size: 15px; }
+        .card .from { margin-top: 12px; font-weight: 700; }
+        .card.highlight { border-color: rgba(56,189,248,.5); background: linear-gradient(180deg, rgba(56,189,248,.08), var(--card)); }
+        .tag { display: inline-block; font-size: 12px; font-weight: 700; color: #04121f; background: var(--accent); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            border-color: var(--accent);
+        /* Prices */
+        .prices { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+        .tab { background: var(--card); border: 1px solid var(--line); color: var(--muted); padding: 9px 16px; border-radius: 999px; cursor: pointer; font: 600 14px inherit; font-family: inherit; }
+        .tab.active { color: #04121f; background: var(--accent); border-color: var(--accent); }
+        .price-group { display: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .price-group.active { display: block; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+        .price-row:last-child { border-bottom: 0; }
+        .price-row .name b { display: block; font-weight: 600; }
+        .price-row .name small { color: var(--muted); font-size: 14px; }
+        .price-row .val { font-weight: 800; white-space: nowrap; font-size: 17px; }
+        .price-note { color: var(--muted); font-size: 14px; text-align: center; margin-top: 18px; }
+
+        /* Steps */
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+        .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+            background: rgba(56,189,248,.14); color: var(--accent); font-weight: 800; margin-bottom: 14px;
         }
+        .step h3 { font-size: 17px; margin-bottom: 6px; }
+        .step p { color: var(--muted); font-size: 15px; }
 
-        .card i {
-            font-size: 30px;
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
+        /* Warranty */
+        .warranty { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+        .box h3 { font-size: 19px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+        .box h3 i { color: var(--accent); }
+        .box ul { list-style: none; display: grid; gap: 10px; }
+        .box li { display: flex; gap: 10px; color: var(--muted); }
+        .box li i { color: var(--ok); margin-top: 5px; font-size: 13px; }
+        .box li b { color: var(--text); font-weight: 600; }
 
-        .card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
+        /* FAQ */
+        .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
+        details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+        details[open] { border-color: rgba(56,189,248,.5); }
+        summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+        details[open] summary::after { content: "–"; }
+        details p { color: var(--muted); padding-bottom: 18px; }
 
-        .card p {
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
+        /* Contacts */
+        .contacts { text-align: center; }
+        .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
+        .contact-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 18px; text-decoration: none; transition: border-color .2s, transform .2s; }
+        .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .contact-card i { font-size: 28px; color: var(--accent); margin-bottom: 10px; }
+        .contact-card b { display: block; font-size: 17px; }
+        .contact-card small { color: var(--muted); }
+        .hours { color: var(--muted); }
 
-        .price {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
+        footer { border-top: 1px solid var(--line); padding: 26px 0 30px; color: var(--muted); font-size: 14px; text-align: center; }
 
-        /* Умови роботи */
-        .conditions {
-            max-width: 1100px;
-            margin: 0 auto 100px;
-            padding: 40px 20px;
-            background-color: var(--bg-card);
-            border-radius: 12px;
-            border-left: 5px solid var(--accent);
-        }
+        /* Mobile call bar */
+        .mobile-bar { display: none; }
 
-        .conditions h3 {
-            margin-bottom: 20px;
-            font-size: 24px;
-        }
-
-        .conditions ul {
-            list-style: none;
-        }
-
-        .conditions li {
-            margin-bottom: 15px;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .conditions li i {
-            color: var(--accent);
-        }
-
-        /* Підвал і контакти */
-        footer {
-            background-color: #0b1120;
-            padding: 60px 20px;
-            text-align: center;
-            border-top: 1px solid #334155;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 18px;
-        }
-
-        .contact-item i {
-            color: var(--accent);
-            font-size: 24px;
-        }
-
-        .contact-item a {
-            color: var(--text-main);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .contact-item a:hover {
-            color: var(--accent);
-        }
-
-        /* Адаптивність для мобільних */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 36px; }
-            .nav-links { display: none; } /* Для простоти на мобілках ховаємо меню, залишаємо лого */
-            .contact-info { flex-direction: column; gap: 15px; }
+            .steps { grid-template-columns: 1fr 1fr; }
+            .warranty { grid-template-columns: 1fr; }
+            .contact-cards { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            section { padding: 60px 0; }
+            .hero { padding: 120px 0 50px; }
+            .hero h1 { font-size: 31px; }
+            .section-head h2 { font-size: 27px; }
+            .steps { grid-template-columns: 1fr; }
+            .price-row { padding: 14px 16px; }
+            .logo span { display: none; }
+            body { padding-bottom: 72px; }
+            .mobile-bar {
+                display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+                position: fixed; inset: auto 0 0 0; z-index: 100; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+                background: rgba(11,17,32,.95); border-top: 1px solid var(--line); backdrop-filter: blur(10px);
+            }
+            .mobile-bar .btn { justify-content: center; padding: 12px; font-size: 15px; }
         }
     </style>
 </head>
 <body>
 
-<!-- Навігація -->
 <header>
-    <div class="nav-container">
-        <a href="#" class="logo"><i class="fa-solid fa-microchip"></i> ПК Майстер</a>
-        <div class="nav-links">
-            <a href="#services">Послуги та ціни</a>
-            <a href="#conditions">Умови</a>
-            <a href="#contacts">Контакти</a>
+    <div class="wrap nav">
+        <a href="#top" class="logo" aria-label="ПК Майстер"><i class="fa-solid fa-microchip"></i> <span data-i18n="logo">ПК Майстер</span></a>
+        <nav class="nav-links">
+            <a href="#services" data-i18n="nav_services">Послуги</a>
+            <a href="#prices" data-i18n="nav_prices">Ціни</a>
+            <a href="#how" data-i18n="nav_how">Як я працюю</a>
+            <a href="#warranty" data-i18n="nav_warranty">Гарантія</a>
+            <a href="#faq" data-i18n="nav_faq">Питання</a>
+            <a href="#contacts" data-i18n="nav_contacts">Контакти</a>
+        </nav>
+        <div class="nav-right">
+            <div class="lang-switcher" role="group" aria-label="Language">
+                <button class="lang-btn active" data-lang="uk">UA</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+            </div>
         </div>
     </div>
 </header>
 
-<!-- Головний екран -->
+<main id="top">
+
+<!-- Hero -->
 <section class="hero">
-    <h1>Чесний ремонт та збірка ПК у <span>Києві</span></h1>
-    <p>Без прихованих платежів, надуманих проблем та "космічних" чеків. Працюю на репутацію. Можливий виїзд на авто по Києву або віддалена підтримка.</p>
-    <a href="#contacts" class="btn">Зв'язатися зі мною</a>
+    <div class="wrap hero-grid">
+        <div>
+            <span class="eyebrow" data-i18n="hero_eyebrow">Приватний майстер · Київ</span>
+            <h1 data-i18n="hero_title">Комп'ютерний майстер з виїздом <span>по Києву</span></h1>
+            <p class="lead" data-i18n="hero_lead">Встановлення Windows, чистка, апгрейд і збірка ПК, налаштування Wi‑Fi та домашніх мереж. Ціну називаю до початку робіт — без «космічних» чеків і нав'язаних послуг.</p>
+            <div class="cta">
+                <a class="btn btn-primary" href="https://t.me/chebure4enno" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> <span data-i18n="cta_tg">Написати в Telegram</span></a>
+                <a class="btn btn-ghost" href="tel:+380661761856"><i class="fa-solid fa-phone"></i> <span data-i18n="cta_call">Зателефонувати</span></a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h3 data-i18n="trust_title">Чому зі мною просто</h3>
+            <ul class="trust">
+                <li><i class="fa-solid fa-check"></i><div><b data-i18n="trust1_b">Ціна до початку робіт</b><small data-i18n="trust1_s">Якщо в процесі знайдеться щось нове — спершу погоджую з вами.</small></div></li>
+                <li><i class="fa-solid fa-check"></i><div><b data-i18n="trust2_b">Акт і гарантія</b><small data-i18n="trust2_s">Після роботи — акт виконаних робіт і гарантійний талон.</small></div></li>
+                <li><i class="fa-solid fa-check"></i><div><b data-i18n="trust3_b">Ваші дані в безпеці</b><small data-i18n="trust3_s">Перед перевстановленням пропоную резервну копію, нічого не видаляю без згоди.</small></div></li>
+                <li><i class="fa-solid fa-check"></i><div><b data-i18n="trust4_b">Досвід у Linux і мережах</b><small data-i18n="trust4_s">Працюю DevOps-інженером: роутери, OpenWRT, NAS, бекапи — моя сильна сторона.</small></div></li>
+            </ul>
+        </div>
+    </div>
 </section>
 
-<!-- Послуги та ціни -->
-<section id="services" class="services">
-    <h2 class="section-title">Прайс-лист</h2>
-    <div class="grid">
-
-        <div class="card">
-            <i class="fa-solid fa-screwdriver-wrench"></i>
-            <h3>Збірка ПК</h3>
-            <p>Професійна збірка з нуля, кабель-менеджмент, стрес-тести та оптимізація.</p>
-            <div class="price">10% від бюджету</div>
+<!-- Services -->
+<section id="services">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow" data-i18n="services_eyebrow">Послуги</span>
+            <h2 data-i18n="services_title">З чим допоможу</h2>
+            <p data-i18n="services_lead">Приїжджаю додому або в офіс. Дрібні програмні проблеми можна вирішити віддалено.</p>
         </div>
-
-        <div class="card">
-            <i class="fa-solid fa-memory"></i>
-            <h3>Оновлення (Апгрейд)</h3>
-            <p>Підбір сумісних комплектуючих та їх встановлення у ваш поточний комп'ютер.</p>
-            <div class="price">10% від суми запчастин</div>
+        <div class="grid">
+            <div class="card">
+                <i class="fa-brands fa-windows"></i>
+                <h3 data-i18n="s1_t">Windows і програми</h3>
+                <p data-i18n="s1_d">Встановлення Windows 10/11, драйвери, офісні програми, перенесення системи на SSD.</p>
+                <div class="from" data-i18n="s1_p">від 700 грн</div>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-fan"></i>
+                <h3 data-i18n="s2_t">Чистка і термопаста</h3>
+                <p data-i18n="s2_d">ПК і ноутбуки: чистка від пилу, заміна термопасти. Менше шуму, нижчі температури.</p>
+                <div class="from" data-i18n="s2_p">від 600 грн</div>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-memory"></i>
+                <h3 data-i18n="s3_t">Апгрейд і збірка</h3>
+                <p data-i18n="s3_d">Підбір сумісних комплектуючих, встановлення SSD, RAM, відеокарти, збірка ПК під ключ.</p>
+                <div class="from" data-i18n="s3_p">від 250 грн</div>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-shield-virus"></i>
+                <h3 data-i18n="s4_t">Віруси і «гальмує»</h3>
+                <p data-i18n="s4_d">Видалення вірусів, майнерів і реклами, оптимізація автозапуску, перевірка диска.</p>
+                <div class="from" data-i18n="s4_p">від 450 грн</div>
+            </div>
+            <div class="card highlight">
+                <span class="tag" data-i18n="tag_spec">Спеціалізація</span>
+                <i class="fa-solid fa-wifi"></i>
+                <h3 data-i18n="s5_t">Wi‑Fi і домашні мережі</h3>
+                <p data-i18n="s5_d">Налаштування роутера, mesh-системи, OpenWRT, гостьова мережа, батьківський контроль.</p>
+                <div class="from" data-i18n="s5_p">від 450 грн</div>
+            </div>
+            <div class="card highlight">
+                <span class="tag" data-i18n="tag_spec">Спеціалізація</span>
+                <i class="fa-solid fa-hard-drive"></i>
+                <h3 data-i18n="s6_t">Бекапи і NAS</h3>
+                <p data-i18n="s6_d">Автоматичні резервні копії фото та документів, домашнє мережеве сховище.</p>
+                <div class="from" data-i18n="s6_p">від 1200 грн</div>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3 data-i18n="s7_t">Віддалена допомога</h3>
+                <p data-i18n="s7_d">Через AnyDesk або RustDesk — без виїзду, якщо проблема програмна.</p>
+                <div class="from" data-i18n="s7_p">від 200 грн</div>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-building"></i>
+                <h3 data-i18n="s8_t">Обслуговування офісів</h3>
+                <p data-i18n="s8_d">Для ФОП і невеликих офісів: щомісячний огляд, оновлення, бекапи, швидкий виїзд.</p>
+                <div class="from" data-i18n="s8_p">від 2500 грн/міс</div>
+            </div>
         </div>
-
-        <div class="card">
-            <i class="fa-solid fa-fan"></i>
-            <h3>Технічне обслуговування</h3>
-            <p>Повна чистка від пилу, заміна термопасти. Зниження температур та шуму.</p>
-            <div class="price">400 грн</div>
-        </div>
-
-        <div class="card">
-            <i class="fa-brands fa-windows"></i>
-            <h3>Встановлення Windows</h3>
-            <p>Встановлення ОС, всіх необхідних драйверів та базового пакету програм.</p>
-            <div class="price">400 грн</div>
-        </div>
-
-        <div class="card">
-            <i class="fa-solid fa-wifi"></i>
-            <h3>Налаштування роутерів</h3>
-            <p>Налаштування Wi-Fi, безпеки мережі, підключення до провайдера.</p>
-            <div class="price">300 грн</div>
-        </div>
-
-        <div class="card">
-            <i class="fa-solid fa-shield-virus"></i>
-            <h3>Очищення від вірусів</h3>
-            <p>Видалення троянів, майнерів, рекламного ПЗ та загальна оптимізація системи.</p>
-            <div class="price">200 грн</div>
-        </div>
-
     </div>
 </section>
 
-<!-- Важливі умови -->
-<section id="conditions" class="conditions">
-    <h3><i class="fa-solid fa-circle-info"></i> Як я працюю</h3>
-    <ul>
-        <li><i class="fa-solid fa-check"></i> <strong>Діагностика:</strong> Безкоштовно — за умови подальшого замовлення послуг. Якщо потрібна лише діагностика без ремонту — 200 грн.</li>
-        <li><i class="fa-solid fa-car"></i> <strong>Виїзд по Києву:</strong> Виїжджаю у будь-який район міста (вартість виїзду обговорюється індивідуально залежно від вашої локації).</li>
-        <li><i class="fa-solid fa-laptop-code"></i> <strong>Віддалена підтримка:</strong> Дрібні програмні несправності можу вирішити віддалено через AnyDesk або RustDesk.</li>
-        <li><i class="fa-solid fa-handshake"></i> <strong>Чесність:</strong> Ви завжди знаєте кінцеву вартість до початку робіт.</li>
-    </ul>
+<!-- Prices -->
+<section id="prices" class="prices">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow" data-i18n="prices_eyebrow">Прайс-лист</span>
+            <h2 data-i18n="prices_title">Ціни на послуги</h2>
+            <p data-i18n="prices_lead">Остаточну ціну називаю після діагностики і до початку робіт. Запчастини оплачуються окремо за чеком.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="g1" data-i18n="g1">Виїзд і діагностика</button>
+            <button class="tab" data-tab="g2" data-i18n="g2">Система</button>
+            <button class="tab" data-tab="g3" data-i18n="g3">Чистка</button>
+            <button class="tab" data-tab="g4" data-i18n="g4">Апгрейд і збірка</button>
+            <button class="tab" data-tab="g5" data-i18n="g5">Мережі і дані</button>
+        </div>
+
+        <div class="price-group active" id="g1">
+            <div class="price-row"><div class="name"><b data-i18n="p_visit">Виїзд і діагностика</b><small data-i18n="p_visit_s">У межах Києва. Не оплачується, якщо замовляєте ремонт</small></div><div class="val" data-i18n="p_visit_v">300 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_remote">Віддалена допомога</b><small data-i18n="p_remote_s">AnyDesk / RustDesk, до 30 хв</small></div><div class="val" data-i18n="v_from200">від 200 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_consult">Консультація в Telegram</b><small data-i18n="p_consult_s">Що купити, чи варто ремонтувати</small></div><div class="val" data-i18n="v_free">безкоштовно</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_urgent">Терміновий виїзд</b><small data-i18n="p_urgent_s">У день звернення, вечір або вихідний</small></div><div class="val">+30%</div></div>
+        </div>
+
+        <div class="price-group" id="g2">
+            <div class="price-row"><div class="name"><b data-i18n="p_win">Встановлення Windows 10/11</b><small data-i18n="p_win_s">Драйвери, оновлення, браузер, архіватор, базові програми</small></div><div class="val">700 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_clone">Перенесення системи на новий SSD</b><small data-i18n="p_clone_s">Клонування без перевстановлення, з усіма файлами</small></div><div class="val">600 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_soft">Встановлення програм</b><small data-i18n="p_soft_s">Офісний пакет, графіка, САПР</small></div><div class="val" data-i18n="v_from200">від 200 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_virus">Видалення вірусів і оптимізація</b><small data-i18n="p_virus_s">Віруси, майнери, реклама, автозапуск</small></div><div class="val">450 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_pass">Скидання пароля Windows</b><small data-i18n="p_pass_s">Лише власнику пристрою</small></div><div class="val">400 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_data">Копіювання і перенесення даних</b><small data-i18n="p_data_s">Зі старого ПК на новий, на зовнішній диск</small></div><div class="val" data-i18n="v_from300">від 300 грн</div></div>
+        </div>
+
+        <div class="price-group" id="g3">
+            <div class="price-row"><div class="name"><b data-i18n="p_cpc">Чистка системного блоку</b><small data-i18n="p_cpc_s">Пил, вентилятори, термопаста процесора</small></div><div class="val">600 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_cnb">Чистка ноутбука</b><small data-i18n="p_cnb_s">З розбиранням і заміною термопасти</small></div><div class="val" data-i18n="v_from800">від 800 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_cgpu">Обслуговування відеокарти</b><small data-i18n="p_cgpu_s">Чистка, термопаста, термопрокладки</small></div><div class="val">700 грн</div></div>
+        </div>
+
+        <div class="price-group" id="g4">
+            <div class="price-row"><div class="name"><b data-i18n="p_part">Встановлення комплектуючої</b><small data-i18n="p_part_s">SSD, RAM, відеокарта, блок живлення — за одиницю</small></div><div class="val">250 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_pick">Підбір конфігурації під бюджет</b><small data-i18n="p_pick_s">Безкоштовно, якщо збираю я</small></div><div class="val">300 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_build">Збірка ПК з ваших комплектуючих</b><small data-i18n="p_build_s">Кабель-менеджмент, BIOS, стрес-тест</small></div><div class="val">1200 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_turnkey">Збірка під ключ</b><small data-i18n="p_turnkey_s">Підбір + збірка + Windows + стрес-тест</small></div><div class="val">1800 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_psu">Перевірка блока живлення тестером</b><small data-i18n="p_psu_s">Входить у діагностику</small></div><div class="val">0 грн</div></div>
+        </div>
+
+        <div class="price-group" id="g5">
+            <div class="price-row"><div class="name"><b data-i18n="p_router">Налаштування роутера і Wi‑Fi</b><small data-i18n="p_router_s">Підключення до провайдера, безпека, гостьова мережа</small></div><div class="val">450 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_mesh">Mesh, кілька точок, OpenWRT</b><small data-i18n="p_mesh_s">Покриття всієї квартири чи будинку</small></div><div class="val" data-i18n="v_from800">від 800 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_print">Підключення принтера / сканера</b><small data-i18n="p_print_s">По USB або Wi‑Fi, на кількох ПК</small></div><div class="val">300 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_nas">Домашній NAS і автобекапи</b><small data-i18n="p_nas_s">Фото, документи, копії телефонів</small></div><div class="val" data-i18n="v_from1200">від 1200 грн</div></div>
+            <div class="price-row"><div class="name"><b data-i18n="p_office">Абонентське обслуговування офісу</b><small data-i18n="p_office_s">До 5 ПК, щомісячний візит, віддалена підтримка</small></div><div class="val" data-i18n="v_office">від 2500 грн/міс</div></div>
+        </div>
+
+        <p class="price-note" data-i18n="prices_note">Ціни актуальні на грудень 2026. Оплата готівкою, карткою або криптовалютою.</p>
+    </div>
 </section>
 
-<!-- Контакти -->
-<footer id="contacts">
-    <h2 class="section-title" style="margin-bottom: 30px;">Зв'яжіться зі мною</h2>
-    <div class="contact-info">
-        <!-- Заглушка для Телеграму -->
-        <div class="contact-item">
-            <i class="fa-brands fa-telegram"></i>
-            <a href="https://t.me/chebure4enno" target="_blank">@chebure4enno</a>
+<!-- How -->
+<section id="how">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow" data-i18n="how_eyebrow">Як я працюю</span>
+            <h2 data-i18n="how_title">Чотири кроки без сюрпризів</h2>
         </div>
-        <!-- Заглушка для Телефону -->
-        <div class="contact-item">
-            <i class="fa-solid fa-phone"></i>
-            <a href="tel:+380661761856">+38 (066) 176-18-56</a>
+        <div class="steps">
+            <div class="step"><h3 data-i18n="st1_t">Заявка</h3><p data-i18n="st1_d">Пишете в Telegram або дзвоните: що сталося, модель, район. Домовляємось про час.</p></div>
+            <div class="step"><h3 data-i18n="st2_t">Діагностика і ціна</h3><p data-i18n="st2_d">На місці знаходжу причину і називаю точну ціну. Без вашої згоди роботу не починаю.</p></div>
+            <div class="step"><h3 data-i18n="st3_t">Робота при вас</h3><p data-i18n="st3_d">Більшість робіт роблю одразу. Якщо треба забрати техніку — пишу розписку.</p></div>
+            <div class="step"><h3 data-i18n="st4_t">Акт і гарантія</h3><p data-i18n="st4_d">Перевіряємо разом, ви отримуєте акт і гарантійний талон. Через кілька днів уточню, чи все працює.</p></div>
         </div>
     </div>
-    <p style="color: var(--text-muted); margin-top: 20px;">Працюю по всьому Києву. Звертайтесь, буду радий допомогти!</p>
+</section>
+
+<!-- Warranty -->
+<section id="warranty" class="prices">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow" data-i18n="w_eyebrow">Гарантія і умови</span>
+            <h2 data-i18n="w_title">Відповідаю за свою роботу</h2>
+        </div>
+        <div class="warranty">
+            <div class="box">
+                <h3><i class="fa-solid fa-shield-halved"></i> <span data-i18n="w1_t">Гарантія</span></h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w1_1"><b>3 місяці</b> — на апаратні роботи: збірка, встановлення комплектуючих, чистка</span></li>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w1_2"><b>14 днів</b> — на програмні роботи: Windows, програми, налаштування</span></li>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w1_3"><b>Запчастини</b> — гарантія виробника або магазину</span></li>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w1_4">Гарантійний випадок усуваю <b>безкоштовно</b>, разом із виїздом</span></li>
+                </ul>
+            </div>
+            <div class="box">
+                <h3><i class="fa-solid fa-handshake"></i> <span data-i18n="w2_t">Умови</span></h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w2_1"><b>Ціна до старту.</b> Додаткові роботи — лише після вашої згоди</span></li>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w2_2"><b>Діагностика безкоштовна</b>, якщо замовляєте ремонт</span></li>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w2_3"><b>Запчастини</b> — за чеком магазину, без накруток або з вашими</span></li>
+                    <li><i class="fa-solid fa-check"></i><span data-i18n="w2_4"><b>Конфіденційність:</b> не переглядаю і не копіюю особисті файли</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow" data-i18n="faq_eyebrow">Питання</span>
+            <h2 data-i18n="faq_title">Часті запитання</h2>
+        </div>
+        <div class="faq">
+            <details><summary data-i18n="q1">Скільки коштує виїзд?</summary><p data-i18n="a1">Виїзд і діагностика по Києву — 300 грн. Якщо після діагностики ви замовляєте роботу, ця сума не оплачується.</p></details>
+            <details><summary data-i18n="q2">Чи збережуться мої файли при перевстановленні Windows?</summary><p data-i18n="a2">Так, перед роботою копіюю важливі файли на окремий розділ або ваш диск. Нічого не видаляю без вашої згоди.</p></details>
+            <details><summary data-i18n="q3">Ремонтуєте материнські плати і екрани ноутбуків?</summary><p data-i18n="a3">Пайку плат і заміну матриць не виконую. Якщо потрібен такий ремонт — чесно скажу і порекомендую перевірений сервіс.</p></details>
+            <details><summary data-i18n="q4">Чи можна без виїзду?</summary><p data-i18n="a4">Так, якщо проблема програмна: підключуся через AnyDesk або RustDesk. Оплата — лише якщо вдалося вирішити.</p></details>
+            <details><summary data-i18n="q5">Коли ви працюєте?</summary><p data-i18n="a5">Виїзди — за попереднім записом у будні ввечері та у вихідні. Пишіть у Telegram, відповім і запропоную час.</p></details>
+            <details><summary data-i18n="q6">Як оплатити?</summary><p data-i18n="a6">Готівкою, переказом на картку або або криптовалютою. Після оплати ви отримуєте акт виконаних робіт.</p></details>
+        </div>
+    </div>
+</section>
+
+<!-- Contacts -->
+<section id="contacts" class="contacts prices">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow" data-i18n="c_eyebrow">Контакти</span>
+            <h2 data-i18n="c_title">Опишіть проблему — відповім і назву орієнтовну ціну</h2>
+        </div>
+        <div class="contact-cards">
+            <a class="contact-card" href="https://t.me/chebure4enno" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><b>@chebure4enno</b><small data-i18n="c_tg">Найшвидше — Telegram</small></a>
+            <a class="contact-card" href="tel:+380661761856"><i class="fa-solid fa-phone"></i><b>+38 (066) 176-18-56</b><small data-i18n="c_phone">Дзвінок або Viber</small></a>
+            <a class="contact-card" href="mailto:pcedge@ukr.net"><i class="fa-solid fa-envelope"></i><b>pcedge@ukr.net</b><small data-i18n="c_mail">Для офісів і рахунків</small></a>
+        </div>
+        <p class="hours" data-i18n="c_hours">Працюю по всьому Києву, за попереднім записом.</p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="wrap" data-i18n="footer">© 2026 ПК Майстер · Приватний комп'ютерний майстер у Києві</div>
 </footer>
 
-<!-- Плавна прокрутка до якорів -->
+<div class="mobile-bar">
+    <a class="btn btn-primary" href="https://t.me/chebure4enno" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a>
+    <a class="btn btn-ghost" href="tel:+380661761856"><i class="fa-solid fa-phone"></i> <span data-i18n="cta_call_short">Дзвінок</span></a>
+</div>
+
 <script>
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
+(function () {
+    // Українська береться прямо з HTML; тут лише EN і RU.
+    const dict = {
+        en: {
+            _title: "On-site computer technician in Kyiv | PC Master",
+            _desc: "Private computer technician in Kyiv: Windows installation, PC and laptop cleaning, upgrades, PC builds, Wi‑Fi and network setup. Price agreed before work, receipt and warranty.",
+            logo: "PC Master",
+            nav_services: "Services", nav_prices: "Prices", nav_how: "How I work", nav_warranty: "Warranty", nav_faq: "FAQ", nav_contacts: "Contacts",
+            hero_eyebrow: "Private technician · Kyiv",
+            hero_title: "On-site computer technician <span>in Kyiv</span>",
+            hero_lead: "Windows installation, cleaning, upgrades and PC builds, Wi‑Fi and home network setup. You get the price before I start — no surprise bills or upsells.",
+            cta_tg: "Message on Telegram", cta_call: "Call me", cta_call_short: "Call",
+            trust_title: "Why it's easy",
+            trust1_b: "Price before work", trust1_s: "If something new comes up, I ask you first.",
+            trust2_b: "Receipt and warranty", trust2_s: "You get a completion report and a warranty card.",
+            trust3_b: "Your data is safe", trust3_s: "I offer a backup before reinstalling and never delete anything without consent.",
+            trust4_b: "Linux and networking background", trust4_s: "I work as a DevOps engineer: routers, OpenWRT, NAS and backups are my strong side.",
+            services_eyebrow: "Services", services_title: "What I can help with",
+            services_lead: "I come to your home or office. Small software issues can be solved remotely.",
+            s1_t: "Windows and software", s1_d: "Windows 10/11 installation, drivers, office apps, moving the system to an SSD.", s1_p: "from 700 UAH",
+            s2_t: "Cleaning and thermal paste", s2_d: "PCs and laptops: dust cleaning, new thermal paste. Less noise, lower temperatures.", s2_p: "from 600 UAH",
+            s3_t: "Upgrades and builds", s3_d: "Choosing compatible parts, installing SSD, RAM, GPU, turnkey PC builds.", s3_p: "from 250 UAH",
+            s4_t: "Viruses and slowdowns", s4_d: "Removing viruses, miners and adware, startup cleanup, disk check.", s4_p: "from 450 UAH",
+            tag_spec: "Specialty",
+            s5_t: "Wi‑Fi and home networks", s5_d: "Router setup, mesh systems, OpenWRT, guest network, parental controls.", s5_p: "from 450 UAH",
+            s6_t: "Backups and NAS", s6_d: "Automatic backups of photos and documents, home network storage.", s6_p: "from 1200 UAH",
+            s7_t: "Remote help", s7_d: "Via AnyDesk or RustDesk — no visit needed for software issues.", s7_p: "from 200 UAH",
+            s8_t: "Office support", s8_d: "For small businesses: monthly check-up, updates, backups, fast visits.", s8_p: "from 2500 UAH/mo",
+            prices_eyebrow: "Price list", prices_title: "Service prices",
+            prices_lead: "The final price is set after diagnostics and before work starts. Parts are paid separately per receipt.",
+            g1: "Visit and diagnostics", g2: "System", g3: "Cleaning", g4: "Upgrades and builds", g5: "Networks and data",
+            p_visit: "Visit and diagnostics", p_visit_s: "Within Kyiv. Free if you order the repair", p_visit_v: "300 UAH",
+            p_remote: "Remote help", p_remote_s: "AnyDesk / RustDesk, up to 30 min",
+            p_consult: "Telegram consultation", p_consult_s: "What to buy, whether a repair is worth it",
+            p_urgent: "Urgent visit", p_urgent_s: "Same day, evening or weekend",
+            v_free: "free", v_from200: "from 200 UAH", v_from300: "from 300 UAH", v_from800: "from 800 UAH", v_from1200: "from 1200 UAH", v_office: "from 2500 UAH/mo",
+            p_win: "Windows 10/11 installation", p_win_s: "Drivers, updates, browser, archiver, basic apps",
+            p_clone: "Moving the system to a new SSD", p_clone_s: "Cloning without reinstalling, all files kept",
+            p_soft: "Software installation", p_soft_s: "Office suite, graphics, CAD",
+            p_virus: "Virus removal and optimization", p_virus_s: "Viruses, miners, adware, startup",
+            p_pass: "Windows password reset", p_pass_s: "Device owner only",
+            p_data: "Data copy and transfer", p_data_s: "From an old PC to a new one, to an external drive",
+            p_cpc: "Desktop PC cleaning", p_cpc_s: "Dust, fans, CPU thermal paste",
+            p_cnb: "Laptop cleaning", p_cnb_s: "Disassembly and new thermal paste",
+            p_cgpu: "Graphics card service", p_cgpu_s: "Cleaning, thermal paste, thermal pads",
+            p_part: "Installing a component", p_part_s: "SSD, RAM, GPU, PSU — per item",
+            p_pick: "Choosing a build for your budget", p_pick_s: "Free if I do the build",
+            p_build: "Building a PC from your parts", p_build_s: "Cable management, BIOS, stress test",
+            p_turnkey: "Turnkey build", p_turnkey_s: "Parts selection + build + Windows + stress test",
+            p_psu: "PSU check with a tester", p_psu_s: "Included in diagnostics",
+            p_router: "Router and Wi‑Fi setup", p_router_s: "ISP connection, security, guest network",
+            p_mesh: "Mesh, multiple access points, OpenWRT", p_mesh_s: "Coverage for the whole flat or house",
+            p_print: "Printer / scanner setup", p_print_s: "USB or Wi‑Fi, on several PCs",
+            p_nas: "Home NAS and automatic backups", p_nas_s: "Photos, documents, phone backups",
+            p_office: "Office support plan", p_office_s: "Up to 5 PCs, monthly visit, remote support",
+            prices_note: "Prices valid as of December 2026. Cash, card or bank transfer.",
+            how_eyebrow: "How I work", how_title: "Four steps, no surprises",
+            st1_t: "Request", st1_d: "Message me on Telegram or call: what happened, the model, your district. We pick a time.",
+            st2_t: "Diagnostics and price", st2_d: "On site I find the cause and give an exact price. I don't start without your OK.",
+            st3_t: "Work in front of you", st3_d: "Most jobs are done on the spot. If I need to take the device, you get a receipt.",
+            st4_t: "Report and warranty", st4_d: "We check together, you get a report and a warranty card. A few days later I follow up.",
+            w_eyebrow: "Warranty and terms", w_title: "I stand behind my work",
+            w1_t: "Warranty",
+            w1_1: "<b>3 months</b> — hardware work: builds, part installation, cleaning",
+            w1_2: "<b>14 days</b> — software work: Windows, apps, settings",
+            w1_3: "<b>Parts</b> — manufacturer's or store warranty",
+            w1_4: "Warranty issues are fixed <b>free of charge</b>, visit included",
+            w2_t: "Terms",
+            w2_1: "<b>Price before work.</b> Extra work only with your consent",
+            w2_2: "<b>Diagnostics are free</b> if you order the repair",
+            w2_3: "<b>Parts</b> at the store receipt price, no markup, or bring your own",
+            w2_4: "<b>Privacy:</b> I don't browse or copy your personal files",
+            faq_eyebrow: "FAQ", faq_title: "Frequently asked questions",
+            q1: "How much is a visit?", a1: "A visit with diagnostics in Kyiv is 300 UAH. If you order the work afterwards, you don't pay for it.",
+            q2: "Will my files survive a Windows reinstall?", a2: "Yes, I copy important files to a separate partition or your drive first. Nothing is deleted without your consent.",
+            q3: "Do you repair motherboards and laptop screens?", a3: "I don't do board-level soldering or screen replacement. If you need that, I'll say so honestly and recommend a trusted shop.",
+            q4: "Can it be done without a visit?", a4: "Yes, for software issues I connect via AnyDesk or RustDesk. You pay only if it's solved.",
+            q5: "When do you work?", a5: "Visits by appointment on weekday evenings and weekends. Message me on Telegram and I'll offer a time.",
+            q6: "How can I pay?", a6: "Cash, card transfer or bank transfer. After payment you get a completion report.",
+            c_eyebrow: "Contacts", c_title: "Describe the problem — I'll reply with an estimate",
+            c_tg: "Fastest — Telegram", c_phone: "Call or Viber", c_mail: "For offices and invoices",
+            c_hours: "I work all over Kyiv, by appointment.",
+            footer: "© 2026 PC Master · Private computer technician in Kyiv"
+        },
+        ru: {
+            _title: "Компьютерный мастер с выездом по Киеву | ПК Мастер",
+            _desc: "Частный компьютерный мастер в Киеве: установка Windows, чистка ПК и ноутбуков, апгрейд, сборка, настройка Wi‑Fi и сетей. Цена до начала работ, акт и гарантия.",
+            logo: "ПК Мастер",
+            nav_services: "Услуги", nav_prices: "Цены", nav_how: "Как я работаю", nav_warranty: "Гарантия", nav_faq: "Вопросы", nav_contacts: "Контакты",
+            hero_eyebrow: "Частный мастер · Киев",
+            hero_title: "Компьютерный мастер с выездом <span>по Киеву</span>",
+            hero_lead: "Установка Windows, чистка, апгрейд и сборка ПК, настройка Wi‑Fi и домашних сетей. Цену называю до начала работ — без «космических» чеков и навязанных услуг.",
+            cta_tg: "Написать в Telegram", cta_call: "Позвонить", cta_call_short: "Звонок",
+            trust_title: "Почему со мной просто",
+            trust1_b: "Цена до начала работ", trust1_s: "Если в процессе найдётся что-то новое — сначала согласую с вами.",
+            trust2_b: "Акт и гарантия", trust2_s: "После работы — акт выполненных работ и гарантийный талон.",
+            trust3_b: "Ваши данные в безопасности", trust3_s: "Перед переустановкой предлагаю резервную копию, ничего не удаляю без согласия.",
+            trust4_b: "Опыт в Linux и сетях", trust4_s: "Работаю DevOps-инженером: роутеры, OpenWRT, NAS, бэкапы — моя сильная сторона.",
+            services_eyebrow: "Услуги", services_title: "С чем помогу",
+            services_lead: "Приезжаю домой или в офис. Мелкие программные проблемы можно решить удалённо.",
+            s1_t: "Windows и программы", s1_d: "Установка Windows 10/11, драйверы, офисные программы, перенос системы на SSD.", s1_p: "от 700 грн",
+            s2_t: "Чистка и термопаста", s2_d: "ПК и ноутбуки: чистка от пыли, замена термопасты. Меньше шума, ниже температуры.", s2_p: "от 600 грн",
+            s3_t: "Апгрейд и сборка", s3_d: "Подбор совместимых комплектующих, установка SSD, RAM, видеокарты, сборка ПК под ключ.", s3_p: "от 250 грн",
+            s4_t: "Вирусы и «тормозит»", s4_d: "Удаление вирусов, майнеров и рекламы, оптимизация автозагрузки, проверка диска.", s4_p: "от 450 грн",
+            tag_spec: "Специализация",
+            s5_t: "Wi‑Fi и домашние сети", s5_d: "Настройка роутера, mesh-системы, OpenWRT, гостевая сеть, родительский контроль.", s5_p: "от 450 грн",
+            s6_t: "Бэкапы и NAS", s6_d: "Автоматические резервные копии фото и документов, домашнее сетевое хранилище.", s6_p: "от 1200 грн",
+            s7_t: "Удалённая помощь", s7_d: "Через AnyDesk или RustDesk — без выезда, если проблема программная.", s7_p: "от 200 грн",
+            s8_t: "Обслуживание офисов", s8_d: "Для ФОП и небольших офисов: ежемесячный осмотр, обновления, бэкапы, быстрый выезд.", s8_p: "от 2500 грн/мес",
+            prices_eyebrow: "Прайс-лист", prices_title: "Цены на услуги",
+            prices_lead: "Окончательную цену называю после диагностики и до начала работ. Запчасти оплачиваются отдельно по чеку.",
+            g1: "Выезд и диагностика", g2: "Система", g3: "Чистка", g4: "Апгрейд и сборка", g5: "Сети и данные",
+            p_visit: "Выезд и диагностика", p_visit_s: "В пределах Киева. Не оплачивается, если заказываете ремонт", p_visit_v: "300 грн",
+            p_remote: "Удалённая помощь", p_remote_s: "AnyDesk / RustDesk, до 30 мин",
+            p_consult: "Консультация в Telegram", p_consult_s: "Что купить, стоит ли ремонтировать",
+            p_urgent: "Срочный выезд", p_urgent_s: "В день обращения, вечер или выходной",
+            v_free: "бесплатно", v_from200: "от 200 грн", v_from300: "от 300 грн", v_from800: "от 800 грн", v_from1200: "от 1200 грн", v_office: "от 2500 грн/мес",
+            p_win: "Установка Windows 10/11", p_win_s: "Драйверы, обновления, браузер, архиватор, базовые программы",
+            p_clone: "Перенос системы на новый SSD", p_clone_s: "Клонирование без переустановки, со всеми файлами",
+            p_soft: "Установка программ", p_soft_s: "Офисный пакет, графика, САПР",
+            p_virus: "Удаление вирусов и оптимизация", p_virus_s: "Вирусы, майнеры, реклама, автозагрузка",
+            p_pass: "Сброс пароля Windows", p_pass_s: "Только владельцу устройства",
+            p_data: "Копирование и перенос данных", p_data_s: "Со старого ПК на новый, на внешний диск",
+            p_cpc: "Чистка системного блока", p_cpc_s: "Пыль, вентиляторы, термопаста процессора",
+            p_cnb: "Чистка ноутбука", p_cnb_s: "С разборкой и заменой термопасты",
+            p_cgpu: "Обслуживание видеокарты", p_cgpu_s: "Чистка, термопаста, термопрокладки",
+            p_part: "Установка комплектующей", p_part_s: "SSD, RAM, видеокарта, блок питания — за единицу",
+            p_pick: "Подбор конфигурации под бюджет", p_pick_s: "Бесплатно, если собираю я",
+            p_build: "Сборка ПК из ваших комплектующих", p_build_s: "Кабель-менеджмент, BIOS, стресс-тест",
+            p_turnkey: "Сборка под ключ", p_turnkey_s: "Подбор + сборка + Windows + стресс-тест",
+            p_psu: "Проверка блока питания тестером", p_psu_s: "Входит в диагностику",
+            p_router: "Настройка роутера и Wi‑Fi", p_router_s: "Подключение к провайдеру, безопасность, гостевая сеть",
+            p_mesh: "Mesh, несколько точек, OpenWRT", p_mesh_s: "Покрытие всей квартиры или дома",
+            p_print: "Подключение принтера / сканера", p_print_s: "По USB или Wi‑Fi, на нескольких ПК",
+            p_nas: "Домашний NAS и автобэкапы", p_nas_s: "Фото, документы, копии телефонов",
+            p_office: "Абонентское обслуживание офиса", p_office_s: "До 5 ПК, ежемесячный визит, удалённая поддержка",
+            prices_note: "Цены актуальны на декабрь 2026. Оплата наличными, картой или криптовалютой.",
+            how_eyebrow: "Как я работаю", how_title: "Четыре шага без сюрпризов",
+            st1_t: "Заявка", st1_d: "Пишете в Telegram или звоните: что случилось, модель, район. Договариваемся о времени.",
+            st2_t: "Диагностика и цена", st2_d: "На месте нахожу причину и называю точную цену. Без вашего согласия работу не начинаю.",
+            st3_t: "Работа при вас", st3_d: "Большинство работ делаю сразу. Если нужно забрать технику — пишу расписку.",
+            st4_t: "Акт и гарантия", st4_d: "Проверяем вместе, вы получаете акт и гарантийный талон. Через несколько дней уточню, всё ли работает.",
+            w_eyebrow: "Гарантия и условия", w_title: "Отвечаю за свою работу",
+            w1_t: "Гарантия",
+            w1_1: "<b>3 месяца</b> — на аппаратные работы: сборка, установка комплектующих, чистка",
+            w1_2: "<b>14 дней</b> — на программные работы: Windows, программы, настройки",
+            w1_3: "<b>Запчасти</b> — гарантия производителя или магазина",
+            w1_4: "Гарантийный случай устраняю <b>бесплатно</b>, вместе с выездом",
+            w2_t: "Условия",
+            w2_1: "<b>Цена до старта.</b> Дополнительные работы — только с вашего согласия",
+            w2_2: "<b>Диагностика бесплатна</b>, если заказываете ремонт",
+            w2_3: "<b>Запчасти</b> — по чеку магазина, без накруток, или ваши",
+            w2_4: "<b>Конфиденциальность:</b> не просматриваю и не копирую личные файлы",
+            faq_eyebrow: "Вопросы", faq_title: "Частые вопросы",
+            q1: "Сколько стоит выезд?", a1: "Выезд и диагностика по Киеву — 300 грн. Если после диагностики вы заказываете работу, эта сумма не оплачивается.",
+            q2: "Сохранятся ли мои файлы при переустановке Windows?", a2: "Да, перед работой копирую важные файлы на отдельный раздел или ваш диск. Ничего не удаляю без вашего согласия.",
+            q3: "Ремонтируете материнские платы и экраны ноутбуков?", a3: "Пайку плат и замену матриц не выполняю. Если нужен такой ремонт — честно скажу и порекомендую проверенный сервис.",
+            q4: "Можно без выезда?", a4: "Да, если проблема программная: подключусь через AnyDesk или RustDesk. Оплата — только если удалось решить.",
+            q5: "Когда вы работаете?", a5: "Выезды — по предварительной записи в будни вечером и в выходные. Пишите в Telegram, отвечу и предложу время.",
+            q6: "Как оплатить?", a6: "Наличными, переводом на карту или криптовалютой. После оплаты вы получаете акт выполненных работ.",
+            c_eyebrow: "Контакты", c_title: "Опишите проблему — отвечу и назову ориентировочную цену",
+            c_tg: "Быстрее всего — Telegram", c_phone: "Звонок или Viber", c_mail: "Для офисов и счетов",
+            c_hours: "Работаю по всему Киеву, по предварительной записи.",
+            footer: "© 2026 ПК Мастер · Частный компьютерный мастер в Киеве"
+        }
+    };
+
+    const nodes = document.querySelectorAll('[data-i18n]');
+    const uk = { _title: document.title, _desc: document.getElementById('meta-desc').content };
+    nodes.forEach(el => { if (!(el.dataset.i18n in uk)) uk[el.dataset.i18n] = el.innerHTML; });
+    dict.uk = uk;
+
+    function setLang(lang) {
+        const d = dict[lang] || dict.uk;
+        nodes.forEach(el => {
+            const v = d[el.dataset.i18n];
+            if (v !== undefined) el.innerHTML = v;
         });
-    });
+        document.title = d._title;
+        document.getElementById('meta-desc').content = d._desc;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        try { localStorage.setItem('selectedLang', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+        document.querySelectorAll('.price-group').forEach(g => g.classList.toggle('active', g.id === t.dataset.tab));
+    }));
+
+    let saved = 'uk';
+    try { saved = localStorage.getItem('selectedLang') || 'uk'; } catch (e) {}
+    if (saved !== 'uk') setLang(saved);
+})();
 </script>
 </body>
 </html>
